@@ -1,0 +1,44 @@
+name: ReturnGuard CI & Eval Gate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend-tests-and-evals:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: pytest -v
+      - name: CI Eval Regression Gate (Macro-F1 >= 0.90, Recall@3 >= 0.85)
+        run: >
+          python -c "from app.services.evals import run_benchmark_suite;
+          r = run_benchmark_suite();
+          print(r['full_system']);
+          assert r['full_system']['macro_f1'] >= 0.90;
+          assert r['full_system']['citation_recall_at_3'] >= 0.85"
+
+  frontend-build-and-lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run lint
+      - run: npm run build

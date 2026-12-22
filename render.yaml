@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: returnguard-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: LLM_MODE
+        value: live
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./returnguard.db
+      - key: FRONTEND_URL
+        sync: false

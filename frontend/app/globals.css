@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ReturnGuard design system — dark, high-contrast enterprise SaaS.
+   Status colors carry meaning everywhere: ok = approved/pass, bad = rejected/fail,
+   warn = needs review, info = in progress, brand = interactive/primary. */
+@theme {
+  --color-bg: #070b14;
+  --color-surface: #0d1321;
+  --color-surface-2: #131b2e;
+  --color-surface-3: #1a2440;
+  --color-line: #1a2336;
+  --color-line-strong: #28334d;
+
+  --color-ink: #e8edf7;
+  --color-ink-dim: #a0adc4;
+  --color-ink-faint: #66738e;
+
+  --color-brand: #8b9cff;
+  --color-brand-strong: #6b7cff;
+  --color-ok: #34d399;
+  --color-bad: #fb7185;
+  --color-warn: #fbbf24;
+  --color-info: #38bdf8;
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-pulse-ring: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  --animate-fade-up: fade-up 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-info) 55%, transparent);
+    }
+    70% {
+      box-shadow: 0 0 0 9px color-mix(in srgb, var(--color-info) 0%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-info) 0%, transparent);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(60rem 36rem at 12% -10%, color-mix(in srgb, var(--color-brand-strong) 16%, transparent), transparent 60%),
+    radial-gradient(48rem 30rem at 100% 0%, color-mix(in srgb, var(--color-info) 9%, transparent), transparent 55%),
+    var(--color-bg);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-brand) 35%, transparent);
+}
+
+/* Keyboard focus is always visible; mouse focus stays quiet. */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Subtle dark scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-2) 25%,
+    var(--color-surface-3) 37%,
+    var(--color-surface-2) 63%
+  );
+  background-size: 400% 100%;
+  animation: var(--animate-shimmer);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
